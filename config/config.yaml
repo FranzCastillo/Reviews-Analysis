@@ -1,0 +1,38 @@
+# Configuration file for Reviews Analysis Pipeline
+
+# Scraper Configuration
+scraper:
+  default_wait_time: 3  # seconds
+  max_reviews_per_location: 100
+  output_format: "csv"  # csv, json
+  chrome_options:
+    - "--headless"
+    - "--no-sandbox"
+    - "--disable-dev-shm-usage"
+    - "--disable-gpu"
+
+# Data Preprocessing Configuration
+preprocessing:
+  min_review_length: 10  # minimum characters
+  remove_duplicates: true
+  languages_to_keep: ["en", "es"]  # ISO codes
+  sentiment_analysis: true
+
+# Model Configuration
+models:
+  sentiment_model:
+    type: "transformer"  # transformer, traditional
+    model_name: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+  
+  classification_model:
+    type: "sklearn"
+    algorithm: "random_forest"
+    test_size: 0.2
+    random_state: 42
+
+# File Paths
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  models: "models/"
+  logs: "logs/"
